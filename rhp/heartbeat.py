@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """The Heartbeat: what the explicit formula's standing wave contains under its curve, and how ADD / SCALE / SIGN act on it.
 
-AUTHORITATIVE SOURCE (author's own code): ValaQuenta/modules/bao_mass_gap/maths.py ('one standing wave per non-trivial zero') and
+AUTHORITATIVE SOURCE (author's own code): ValaQuenta/modules/bao_mass_gap/maths.py (ARCHIVED, ACA-001: its explicit-formula sum is a correct identity but unrelated to its 'gap'; the 'one standing wave per non-trivial zero' reading is the explicit formula, not the gap) and
 archimedes_screw/maths.py:  ψ(x) = x − Σ_ρ x^ρ/ρ − ln 2π − ½ ln(1 − x⁻²).   With u = ln x and E(u) = (x − ψ − ln 2π − …)/√x:
         E(u) = Σ_ρ e^{iγu}/ρ  (on the line)  =  Σ_{γ>0} (2/|ρ|) cos(γu − arg ρ).
 Each zero pair is ONE standing wave = TWO COUNTER-ROTATING CIRCLES (ρ and ρ̄) of equal radius 1/|ρ| — the circle area is π/|ρ|².
