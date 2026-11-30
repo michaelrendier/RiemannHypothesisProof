@@ -7,10 +7,10 @@ Writes hat_curvature_tests.json.  Expectations written before the run:
 import json, math, pathlib, sys
 import numpy as np
 root = pathlib.Path(__file__).resolve().parents[1]; sys.path.insert(0, str(root.parent))
-from ValaQuenta.modules.witches_hat import maths as WH
-from ValaQuenta.modules.lagrangian_sm import maths as LS
-from ValaQuenta.modules.zeta_uns_path import maths as ZM
-from ValaQuenta.modules.aizawa_attractor import maths as AZ
+from ValaQuenta.engines.physics.witches_hat import maths as WH
+from ValaQuenta.engines.physics.lagrangian_sm import maths as LS
+from ValaQuenta.engines.riemann_and_primes.zeta_uns_path import maths as ZM
+from ValaQuenta.engines.riemann_and_primes.aizawa_attractor import maths as AZ
 R = {}
 g = np.array([float(l.split()[1]) for l in open(root / 'data/zeros_25000_hp.tsv') if l[0].isdigit()])
 # A

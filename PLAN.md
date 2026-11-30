@@ -8,13 +8,13 @@
 | Wiles–Noether product e^(−E) (§5) | `FourthAgePapers/FermatMonster/engine/fermat_monster_engine.py` | exists; vendor only the functions used |
 | π-factoring, equator, envelope, origin (§3–4) | `ContextPlease/claude/scratchpad/2026-08-13_apex_path/half_is_the_equator.py` | runs; T1–T4 |
 | balance, σ expansion (§4, §10) | `ValaQuenta/modules/{noether,sigma_expansion}` | to check |
-| forced σ, Newton form (§10) | `ValaQuenta/noether.py` (`forced_sigma`) | fixed 2026-08-28 |
-| Berry–Keating xp candidate (§9) | `ValaQuenta/modules/berry_keating` (+ `NOTES_2026-08-31.md`) | to check |
-| spin / wobble (§6, §8) | `ValaQuenta/modules/spectral_primes`, `GenerationalLineage/engine/toolsets/spectral_primes.py` | VQ part needs mpmath |
-| Σ_RB candidate, ∅_RB (§5.2, §10) | `ValaQuenta/modules/h_rb_hat` | THEORETICAL |
-| prime gauge field (§8) | `ValaQuenta/modules/prime_gauge_field` | one connection provably flat |
-| Oblique Gear angles (§10.4) | `ValaQuenta/modules/oblique_gear` | to check |
-| constants, four d\* (§10.5) | `ValaQuenta/modules/constants` | to check |
+| forced σ, Newton form (§10) | `ValaQuenta/working/engines_pending/noether.py` (`forced_sigma`) | fixed 2026-08-28 |
+| Berry–Keating xp candidate (§9) | `ValaQuenta/engines/riemann_and_primes/berry_keating` (+ `NOTES_2026-08-31.md`) | to check |
+| spin / wobble (§6, §8) | `ValaQuenta/engines/riemann_and_primes/spectral_primes`, `GenerationalLineage/engine/toolsets/spectral_primes.py` | VQ part needs mpmath |
+| Σ_RB candidate, ∅_RB (§5.2, §10) | `ValaQuenta/engines/operators/h_rb_hat` | THEORETICAL |
+| prime gauge field (§8) | `ValaQuenta/engines/operators/prime_gauge_field` | one connection provably flat |
+| Oblique Gear angles (§10.4) | `ValaQuenta/engines/operators/oblique_gear` | to check |
+| constants, four d\* (§10.5) | `ValaQuenta/engines/foundations/constants` | to check |
 | unit circle catalogue (§4.3) | `GenerationalLineage/engine/toolsets/circle.py` | 29th toolset |
 | spring coordinate u = ln x, Mellin (§7) | `GenerationalLineage/engine/toolsets/logperiodic.py` | numerical fit |
 | tests, listings, doc generators | `ValaQuenta/tests/{test_known_results,test_listings,test_readme}.py`, `docs/gen_listings.py` | pattern to copy |

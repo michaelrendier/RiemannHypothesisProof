@@ -7,7 +7,7 @@ No claim about the orbweaver is made beyond what this measures.  Writes reservoi
 import collections, json, math, pathlib, sys
 import numpy as np
 root = pathlib.Path(__file__).resolve().parents[1]; sys.path.insert(0, str(root.parent)); sys.path.insert(0, str(root.parent / 'VAPMIP'))
-from ValaQuenta.modules.aizawa_attractor import maths as AZ
+from ValaQuenta.engines.riemann_and_primes.aizawa_attractor import maths as AZ
 import prime_hash as PH, wordnet_boxkite as WB
 from nltk.corpus import brown, wordnet as wn
 from sklearn.ensemble import ExtraTreesClassifier

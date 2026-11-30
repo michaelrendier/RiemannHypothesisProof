@@ -7,7 +7,7 @@ Expectations written before the run:
 import json, math, pathlib, sys
 import numpy as np
 root = pathlib.Path(__file__).resolve().parents[1]; sys.path.insert(0, str(root.parent))
-from ValaQuenta.modules.zeta_uns_path import maths as M
+from ValaQuenta.engines.riemann_and_primes.zeta_uns_path import maths as M
 R = {}
 g = np.array([float(l.split()[1]) for l in open(root / 'data/zeros_25000_hp.tsv') if l[0].isdigit()])
 ts = M.sample_by_phase(10.0, 25000, 16, jitter=True); z = M.zeta_line(ts); dt = np.gradient(ts)

@@ -3,7 +3,7 @@ Expectations: (1) the smooth part carries NO prime-power lines: its spectrum in 
 (2) the fluctuation S(T) is uncorrelated with the smooth part N_smooth(T) and its slope; (3) Z changes sign at every zero, and theta advances by ~pi between consecutive zeros, so the path is a section of the tautological line bundle over RP^1 (a Mobius band): core crossings = zeros, half-twists = theta/pi."""
 import json, math, pathlib, sys, numpy as np
 root = pathlib.Path(__file__).resolve().parents[1]; sys.path.insert(0, str(root.parent))
-from ValaQuenta.modules.zeta_uns_path import maths as ZM
+from ValaQuenta.engines.riemann_and_primes.zeta_uns_path import maths as ZM
 g = np.array([float(l.split()[1]) for l in open(root / 'data/zeros_25000_hp.tsv') if l[0].isdigit()]); T = g[-1]; R = {}
 def Lam(n):
     for p in range(2, n + 1):

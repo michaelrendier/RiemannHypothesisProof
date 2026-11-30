@@ -10,8 +10,8 @@ Expectations written before the run:
 import base64, json, math, pathlib, sys
 import numpy as np
 root = pathlib.Path(__file__).resolve().parents[1]; sys.path.insert(0, str(root.parent))
-from ValaQuenta.modules.aizawa_attractor import maths as AZ
-from ValaQuenta.modules.zeta_uns_path import maths as ZM
+from ValaQuenta.engines.riemann_and_primes.aizawa_attractor import maths as AZ
+from ValaQuenta.engines.riemann_and_primes.zeta_uns_path import maths as ZM
 which = sys.argv[1:] or ['A', 'B', 'C', 'D']
 OUT = root / 'experiments/attractor_zeta_coupling.json'; R = json.load(open(OUT)) if OUT.exists() else {}
 P = AZ.STANDARD; d = P['d']; TW = 2 * math.pi

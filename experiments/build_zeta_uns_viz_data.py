@@ -1,10 +1,10 @@
 """Builds visualizations/javascript/zeta_uns_path_data.js for the browser page webgl_aizawa_vs_zeta_uns.html.
-Uses the engine ValaQuenta/modules/zeta_uns_path (Riemann-Siegel path, 16 samples per zero spacing, the first 25,000 zeros) and data/zeros_25000_hp.tsv.
+Uses the engine ValaQuenta/engines/riemann_and_primes/zeta_uns_path (Riemann-Siegel path, 16 samples per zero spacing, the first 25,000 zeros) and data/zeros_25000_hp.tsv.
 The data ride in a <script> file as base64 Float32 arrays: Firefox blocks fetch() of file:// pages, a <script src> works offline."""
 import base64, json, sys, pathlib, time
 root = pathlib.Path(__file__).resolve().parents[1]; sys.path.insert(0, str(root.parent))
 import numpy as np
-from ValaQuenta.modules.zeta_uns_path import maths as M
+from ValaQuenta.engines.riemann_and_primes.zeta_uns_path import maths as M
 t0 = time.time(); NZ = 25000
 g = np.array([float(l.split()[1]) for l in open(root / 'data/zeros_25000_hp.tsv') if l[0].isdigit()])[:NZ]
 ts = M.sample_by_phase(10.0, NZ, 16, jitter=True); z = M.zeta_line(ts); print('path', len(ts), 'points', round(time.time() - t0, 1), 's; t to', ts[-1], '; zeros', len(g), g[-1])
