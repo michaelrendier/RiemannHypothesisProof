@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<link rel="icon" type="image/png" href="favicon.png">
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aizawa vs Zeta in UNS</title>
@@ -9,7 +9,7 @@
      Left: the Aizawa attractor integrated LIVE here in JavaScript (RK4, dt 0.0045, burn-in 3000; the same equations as ValaQuenta/modules/aizawa_attractor).
      Right: the critical-line path t -> zeta(1/2+it) (Riemann-Siegel, 16 samples per zero spacing, first 25,000 zeros), baked by experiments/build_zeta_uns_viz_data.py
      from ValaQuenta/modules/zeta_uns_path.  Nothing here is evidence about RH. -->
-<style>
+<link rel="icon" type="image/png" href="favicon.png"><link rel="stylesheet" href="vq.css"><script src="page.js"></script><style>
 :root{--bg:#f4f6fb;--fg:#1b2033;--mut:#5a6483;--card:#fff;--line:#d9deee;--acc:#3b5bdb;--cv:#05060f}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1020;--fg:#e6e9f5;--mut:#98a2c3;--card:#161b33;--line:#2a3257;--acc:#8fa6ff}}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,sans-serif}
@@ -25,8 +25,7 @@ canvas{display:block;width:100%;background:var(--cv);touch-action:none}.tall can
 </style>
 </head>
 <body>
-<header><h1>The ζ pathway growing, beside the Aizawa attractor</h1>
-<div class="sub">Top right: ζ(½ + it) drawn through all 25,000 zeros we have, <b>100 zeros per step, 250 steps, one step per second (250 s)</b>. Bottom left: the prime spring at the current step. Same camera on both 3-D panels: drag, wheel, double-click to reset.</div></header>
+<!--vq-std--><div class="ct-bar"><b>Michael Rendier</b><a href="mailto:the.wandering.god@gmail.com">✉ the.wandering.god@gmail.com</a><span class="ct-sep">·</span><a href="https://facebook.com/rendier" target="_blank" rel="noopener">Facebook</a><span class="ct-sep">·</span><a href="https://orcid.org/0009-0007-7239-6760" target="_blank" rel="noopener"><span class="ct-orcid">iD</span>ORCID 0009-0007-7239-6760</a></div><header class="pg"><img src="favicon.png" alt=""><div><h1>The ζ pathway growing, beside the Aizawa attractor</h1></div><span class="sp"></span><nav><a href="index.html">Visualizations index</a><a href="https://michaelrendier.github.io/gallery/RiemannHypothesisProof.html">← RiemannHypothesisProof (repository page)</a><a href="https://michaelrendier.github.io/">All galleries</a></nav><button id="th" title="light / dark">☾ / ☀</button></header><p class="lead" style="max-width:1100px;margin:6px auto;padding:0 16px">Top right: ζ(½ + it) drawn through all 25,000 zeros we have, <b>100 zeros per step, 250 steps, one step per second (250 s)</b>. Bottom left: the prime spring at the current step. Same camera on both 3-D panels: drag, wheel, double-click to reset.</p>
 <div class="bar" id="gbar">
  <button id="pauseall">❚❚ pause all</button><button id="eq">equatorial view</button><button id="pole">from the pole</button><button id="reset">reset view</button>
  <label><input id="link" type="checkbox" checked> link cameras (Images 1 and 2)</label>
@@ -375,5 +374,5 @@ if (Q.get('step')) for (const n of ITER) IMG[n].step = Math.max(1, Math.min(STEP
 redrawAll(); drawH(); drawHat(); need('AZ');
 if (Q.get('snap')) { renderAll({ A: true, Z: true }); for (const id of ['cA', 'cZ']) { const c = $(id), im = new Image(); im.src = c.toDataURL('image/png'); im.style.cssText = 'display:block;width:100%'; c.parentNode.replaceChild(im, c); } }
 </script>
-</body>
+<div class="ct-foot"><div><b>Cody Michael Allison (Michael Rendier)</b></div><div>All repositories: <a href="https://github.com/michaelrendier" target="_blank" rel="noopener">github.com/michaelrendier</a> · <a href="https://michaelrendier.github.io/" target="_blank" rel="noopener">michaelrendier.github.io</a> · License GPL-3.0-only</div></div></body>
 </html>
