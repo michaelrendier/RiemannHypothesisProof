@@ -4,9 +4,9 @@
 
 ## Where the standing wave is in the author's own files
 - `ValaQuenta/modules/bao_mass_gap/maths.py` (header): "plus one standing wave per non-trivial zero" — the explicit formula ψ(x) = x − Σ_ρ x^ρ/ρ − ln 2π − ½ln(1−x⁻²); residue Δ = Ω_ζΣ − D*·ln 10 "absorbed by no standing wave". This is the zero-tone sum in u = ln x that `rhp/diverge.py` and `rhp/coil.py` already build (conical helices, flare e^{u/2}).
-- `ValaQuenta/modules/archimedes_screw/maths.py`: same tones (`tone`, `tone_sum`, `chebyshev_psi_explicit`).
-- `ValaQuenta/modules/inversion/maths.py` and `engine/units.py`: J_N: (r,θ) → (1/r, θ+π/2), φ = π/2 derived as 2π/4 (Hurwitz: four normed division algebras; π from Basel).
-- `ValaQuenta/modules/derivation_chain/`: Tier 1 "Riemann = Fermat (R̂† = B̂)".
+- `ValaQuenta/engines/riemann_and_primes/archimedes_screw/maths.py`: same tones (`tone`, `tone_sum`, `chebyshev_psi_explicit`).
+- `ValaQuenta/engines/operators/inversion/maths.py` and `engine/units.py`: J_N: (r,θ) → (1/r, θ+π/2), φ = π/2 derived as 2π/4 (Hurwitz: four normed division algebras; π from Basel).
+- `ValaQuenta/engines/riemann_and_primes/derivation_chain/`: Tier 1 "Riemann = Fermat (R̂† = B̂)".
 - No file in the searched repos contains an area-π integral of a standing wave; the only π there is φ = 2π/4.
 
 ## Claims

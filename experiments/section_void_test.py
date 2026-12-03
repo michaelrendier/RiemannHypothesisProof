@@ -9,8 +9,8 @@ Expectations written before the run:
 import json, math, pathlib, sys
 import numpy as np
 root = pathlib.Path(__file__).resolve().parents[1]; sys.path.insert(0, str(root.parent))
-from ValaQuenta.modules.zeta_uns_path import maths as ZM
-from ValaQuenta.modules.aizawa_attractor import maths as AZ
+from ValaQuenta.engines.riemann_and_primes.zeta_uns_path import maths as ZM
+from ValaQuenta.engines.riemann_and_primes.aizawa_attractor import maths as AZ
 from scipy.stats import ks_2samp
 R = {}
 ts = ZM.sample_by_phase(10.0, 25000, 16, jitter=True); z = ZM.zeta_line(ts); h = 1e-4; Zv = ZM.Z_rs(ts); rate = (ZM.Z_rs(ts + h) - ZM.Z_rs(ts - h)) / (2 * h) / Zv; u = np.log(np.abs(z) + 1e-300); a = np.arcsinh(rate); dt = np.gradient(ts)

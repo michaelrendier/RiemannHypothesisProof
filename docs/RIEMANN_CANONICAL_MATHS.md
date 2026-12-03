@@ -25,7 +25,7 @@ Maths is in Unicode. Nothing here is evidence about RH, and nothing claims a Cla
 | Mirror | s ↦ 1−s is w ↦ 1/w; with conjugation w ↦ 1/w̄, fixed pointwise on |w|=1 | ESTABLISHED | same |
 | Line wraps once | ½ + it has w = exp(i(π − 2 arctan 2t)): the whole infinite line wraps ONCE around the circle; the winding θ(t)/π is the zero index | ESTABLISHED + OURS-CALCULATED | `equator.svg` |
 | Lat/long | latitude π(σ−½) re-introduces π; longitude = Hardy phase θ(t) mod 2π | READING (a chart) | `sphere.py` |
-| J_N | J_N: (r,θ) ↦ (1/r, θ+π/2), order 4; mirror ∘ quarter turn; fixed line σ = ½ (wiki 73) | 0_RB / ESTABLISHED (mirror part) | `ValaQuenta/modules/inversion/maths.py`, wiki 73 |
+| J_N | J_N: (r,θ) ↦ (1/r, θ+π/2), order 4; mirror ∘ quarter turn; fixed line σ = ½ (wiki 73) | 0_RB / ESTABLISHED (mirror part) | `ValaQuenta/engines/operators/inversion/maths.py`, wiki 73 |
 | Tower | Cayley–Dickson levels ℝ,ℂ,ℍ,𝕆,𝕊,T_32…; σ(k) = 1 − k/4; ℍ (k=2) is σ = ½ where the Noether balance holds; 𝕊 (k=4, dim 16) is the first zero-divisor level | 0_RB | `AbrikosovTree/engine/two_trees.py` |
 | Operators | UNS = ADD : SCALE : SIGN (the locked `ASS` engine); hypercomplex step splits SIGN into 15 quarter turns (wiki 126, 130) | 0_RB | `GenerationalLineage/engine/add_scale_sign.py` |
 
@@ -87,7 +87,7 @@ Working variable U = ln x / ln y.
 
 ## 7. 0_RB (the engine maths, stated as the engines state them)
 
-- **Σ_RB** (`ValaQuenta/modules/h_rb_hat/maths.py`): Σ_RB = Σ_p p^{−σ}[R̂_p ⊗ ∂̂ + ∂̂† ⊗ B̂_p]; ζ lives as the coupling p^{−σ}; R̂† = B̂ is the functional equation. Red = xp (Berry–Keating), Blue = ½p² + ℘ (Weierstrass). Chain (2026-10-13): J_red + J_blue = J_green = 0_RB − 0_BR; J_red/J_blue is the χ₄ Z₂-grading of the sedenion (J_red an octonion).
+- **Σ_RB** (`ValaQuenta/engines/operators/h_rb_hat/maths.py`): Σ_RB = Σ_p p^{−σ}[R̂_p ⊗ ∂̂ + ∂̂† ⊗ B̂_p]; ζ lives as the coupling p^{−σ}; R̂† = B̂ is the functional equation. Red = xp (Berry–Keating), Blue = ½p² + ℘ (Weierstrass). Chain (2026-10-13): J_red + J_blue = J_green = 0_RB − 0_BR; J_red/J_blue is the χ₄ Z₂-grading of the sedenion (J_red an octonion).
 - **forced_sigma** (`noether.py`): F = e^{−sE}, B = e^{−(1−s)E}, h(s) = ln F − ln B = E(1−2s) linear ⇒ one Newton step lands at ½ for any E ≠ 0 (ESTABLISHED elementary algebra; archived 05b figure).
 - **Archimedes Screw** (`archimedes_screw/maths.py`): the screw's own axis is u = ln x; each prime p is a leaf-drop jump at u = ln p; `jumps_at_ln_p`. Logged anomaly: its `zeros_upto` drifts by ≈ 2.3 after n = 50 (Lambert approximation).
 - **bao_mass_gap**: "one standing wave per non-trivial zero"; ground state Ω − d*·ln 10 (a renamed subtraction, not a spectral residue — audited). Constants: Ω_ZS = W(1) = 0.567143…; d* = Ω/ln 10 = 0.24631 (the Boundary); four d* values (Boundary 0.24631, RG numeric OPEN, taut = Ω/ln10, ln10 = Ω_ZS) plus disputed 0.24600.

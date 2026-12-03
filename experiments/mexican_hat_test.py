@@ -8,8 +8,8 @@ Expectations written before the run:
 import json, math, pathlib, sys
 import numpy as np
 root = pathlib.Path(__file__).resolve().parents[1]; sys.path.insert(0, str(root.parent))
-from ValaQuenta.modules.aizawa_attractor import maths as AZ
-from ValaQuenta.modules.zeta_uns_path import maths as ZM
+from ValaQuenta.engines.riemann_and_primes.aizawa_attractor import maths as AZ
+from ValaQuenta.engines.riemann_and_primes.zeta_uns_path import maths as ZM
 P = AZ.STANDARD; a, b, c, d, e, f = (P[k] for k in 'abcdef'); R = {}
 V = lambda r, z: z ** 4 / 12 - a * z ** 2 / 2 - c * z + r ** 2 * z + e / 2 * r ** 2 * z ** 2
 rng = np.random.default_rng(3); res_z = []; res_r = []

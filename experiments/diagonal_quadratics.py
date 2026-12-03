@@ -56,7 +56,7 @@ for _ in range(120):
 obs = np.array(obs); pred = np.array(pred); R['Q3'] = dict(n=len(obs), pearson_r=float(np.corrcoef(obs, pred)[0, 1]), n_zero_prediction=int((pred <= 0).sum()), zero_prediction_observed_primes=int(obs[pred <= 0].sum()), median_ratio=float(np.median(obs[pred > 0] / pred[pred > 0])), ratio_p5=float(np.percentile(obs[pred > 0] / pred[pred > 0], 5)), ratio_p95=float(np.percentile(obs[pred > 0] / pred[pred > 0], 95)),
      euler_41=dict(observed=count(1, 41), predicted=round(C_of(1, 41) * float(np.sum(1.0 / np.log((np.arange(N) ** 2 + np.arange(N) + 41).astype(float)))), 1)), examples=rows[:6])
 # Q4
-from ValaQuenta.modules.zeta_uns_path import maths as M
+from ValaQuenta.engines.riemann_and_primes.zeta_uns_path import maths as M
 ts = M.sample_by_phase(10.0, 25000, 16, jitter=True); a = np.mod(ts * math.log(2), 2 * math.pi); b = np.mod(ts * math.log(3), 2 * math.pi)
 for G in (16, 32, 64): H = np.histogram2d(a, b, bins=G, range=[[0, 2 * math.pi]] * 2)[0]; R[f'Q4_grid{G}'] = float((H > 0).mean())
 json.dump(R, open(root / 'experiments/diagonal_quadratics.json', 'w'), indent=1); print(json.dumps({k: (v if k != 'Q3' else {kk: vv for kk, vv in v.items() if kk != 'examples'}) for k, v in R.items()}, indent=1))

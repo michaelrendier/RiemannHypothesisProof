@@ -8,8 +8,8 @@ its section at arg zeta = 0 (the Gram points) in (ln|zeta|, Z'/Z)."""
 import json, math, pathlib, sys
 import numpy as np
 root = pathlib.Path(__file__).resolve().parents[1]; sys.path.insert(0, str(root.parent))
-from ValaQuenta.modules.aizawa_attractor import maths as AZ
-from ValaQuenta.modules.zeta_uns_path import maths as ZM
+from ValaQuenta.engines.riemann_and_primes.aizawa_attractor import maths as AZ
+from ValaQuenta.engines.riemann_and_primes.zeta_uns_path import maths as ZM
 P = AZ.STANDARD; R = {}
 o = AZ.orbit(300000, 3000, 0.0045); x, y, z = o[:, 0], o[:, 1], o[:, 2]; r = np.hypot(x, y); u = np.log(r); phi = np.unwrap(np.arctan2(y, x))
 # complex-rate identity: dw/dt = (z - b + i d) w

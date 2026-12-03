@@ -1,7 +1,7 @@
 # The core maths of the Aizawa pathway, and what it says about the zeta pathway
 
 Written 2026-11-24 for Cody. Every number below was measured in this repository (experiments or tests named in each row); nothing here is evidence about the Riemann Hypothesis.
-Code: `ValaQuenta/modules/aizawa_attractor`, `ValaQuenta/modules/zeta_uns_path`, `experiments/diagonal_quadratics.py`, viewer `visualizations/javascript/webgl_aizawa_vs_zeta_uns.html`.
+Code: `ValaQuenta/engines/riemann_and_primes/aizawa_attractor`, `ValaQuenta/engines/riemann_and_primes/zeta_uns_path`, `experiments/diagonal_quadratics.py`, viewer `visualizations/javascript/webgl_aizawa_vs_zeta_uns.html`.
 
 ## 1. What the Aizawa path is
 
