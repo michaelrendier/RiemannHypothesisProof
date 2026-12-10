@@ -1,5 +1,7 @@
 # The four d\* values against what RHP measured — 2026-11-12   READ / :CALCULATED
 
+> **Oops: claude.ai era. Clean House pass 2026-12-10** (claims H2, H9, H16): d* and d*_taut are one number and d*_ln10 is that number times ln 10 (DEFINITIONAL); d*_taut is the digits gained per step of x → e^{−x}; d*_RG has no machinery (NO-MACHINERY): the exact dimensional result is a rate, not a fixed point. The author's proposal (2026-12-10): rename d*_taut to d*_SZ (step size) and call d*_RG a recursion rate; not yet adopted.
+
 Read: `Ainulindale/wiki/17_alpha_omega_d_star.md` (the four faces), `ValaQuenta/wiki/d_star_rg.md` (the RG protocol), `Ainulindale/wiki/07_berry_keating_engine.md` (the T scaffold, d\*_spec vs d\*_taut), memory note `reference_four_dstar_values`, and Gemini conversation-2 lines 4150–4300 ('ln(10) requires four values': the four 'facets').
 
 ## What the documents say

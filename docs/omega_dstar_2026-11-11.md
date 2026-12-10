@@ -1,5 +1,7 @@
 # Ω = W(1) and d*, reproduced from the First Age experiment — 2026-11-11   :CALCULATED
 
+> **Oops: claude.ai era. Clean House pass 2026-12-10** (`CLEAN_HOUSE_LEDGER.md`, claims H1–H5, H7–H12): the numbers on this page were recomputed without the code that states them and hold; d* = Ω/ln 10 is a change of base (DEFINITIONAL); "J_N : x → 1/x" is the radial part only (the reciprocal map; J_N also turns by π/2). The step S_f = e^{−x} is still asserted, not derived (H14).
+
 Code `rhp/omega_dstar.py` (mpmath, 50 digits), test `test_omega_dstar`.
 Sources read: `Ainulindale/AgeFirst/original_2026/ResearchPaper/SMNNIP_Omega_Constant_Paper.txt` and `SMNNIP_Maths_Notes_Log.txt` (2026-04-09), `conjecture_proof.py` (constants only, no Ω step); wikis 17, 50, 73 §4, 96; ValaQuenta `modules/constants/maths.py` (`derive_omega_zs`: iteration + Banach contraction; `derive_d_star`: the four faces, with d*_taut = Ω/ln 10 labelled 'tautological'); the old `AbrikosovTree/render/fermat_riemann_entropy.py` is a different entropy (zeros against gaps), not this experiment.
 

@@ -1,0 +1,130 @@
+[
+ {
+  "id": "H1",
+  "claim": "Omega = W(1) = 0.5671432904097838729999686622... by four routes",
+  "false_returns": "routes disagree beyond rounding",
+  "computed": "max |route - W(1)| = 2.77e-52",
+  "outcome": "HOLDS",
+  "note": ""
+ },
+ {
+  "id": "H2",
+  "claim": "d* = -log10(Omega) = Omega/ln10 = 0.246307201473422578...; d*\u00b7ln10 = Omega",
+  "false_returns": "closure residual above rounding",
+  "computed": "d* = 0.246307201473422578; |d*ln10 - Omega| = 1.34e-51",
+  "outcome": "DEFINITIONAL",
+  "note": "a change of base (wiki 17: zero gap by construction); not a finding"
+ },
+ {
+  "id": "H3",
+  "claim": "T* = Omega T_Planck = 8.0352e31 K; the paper's 8.0349e31 is a slip",
+  "false_returns": "T* differs from 8.0352e31",
+  "computed": "T* = 8.0352e+31 K; paper value off by -3.68e-5 relative",
+  "outcome": "HOLDS",
+  "note": ""
+ },
+ {
+  "id": "H4",
+  "claim": "the Boltzmann step e^{-T_P/T} gives x = e^{-1/x}, which has no positive root",
+  "false_returns": "a positive root exists",
+  "computed": "min over x in [1e-4, 1e4] of x - exp(-1/x) = 0.0001 > 0; x ln x >= -1/e so x ln x = -1 is unsolvable",
+  "outcome": "HOLDS",
+  "note": ""
+ },
+ {
+  "id": "H5",
+  "claim": "gap side: x* = e^Omega = 1/Omega; mean gap ln x* = Omega = 1/x*; density 1/ln x* = x*; D* = d*",
+  "false_returns": "any residual above rounding",
+  "computed": "x* = 1.763222834351897; |ln x* - 1/x*| = 0.0; |log10 x* - d*| = 3.34e-52",
+  "outcome": "HOLDS",
+  "note": "exact algebra: x ln x = 1 has the single solution x = e^W(1)"
+ },
+ {
+  "id": "H6a",
+  "claim": "decade table: prime counts and mean gaps (primes to 2e8)",
+  "false_returns": "my sieve disagrees with the stored table",
+  "computed": "largest |mean gap - stored| = 0.00e+00; counts equal: True",
+  "outcome": "HOLDS",
+  "note": ""
+ },
+ {
+  "id": "H6b",
+  "claim": "mean gap follows ln x (+0.4)",
+  "false_returns": "the offset is not a property of the primes",
+  "computed": "m=1: gap 4.286, ln(geometric mid) 3.454, (b-a)/(li(b)-li(a)) 3.756; m=2: gap 6.350, ln(geometric mid) 5.756, (b-a)/(li(b)-li(a)) 6.102; m=3: gap 8.481, ln(geometric mid) 8.059, (b-a)/(li(b)-li(a)) 8.423; m=4: gap 10.761, ln(geometric mid) 10.362, (b-a)/(li(b)-li(a)) 10.735; m=5: gap 13.061, ln(geometric mid) 12.664, (b-a)/(li(b)-li(a)) 13.044; m=6: gap 15.356, ln(geometric mid) 14.967, (b-a)/(li(b)-li(a)) 15.351; m=7: gap 17.658, ln(geometric mid) 17.269, (b-a)/(li(b)-li(a)) 17.656",
+  "outcome": "HOLDS-WITH-CHANGE",
+  "note": "the +0.4 comes from comparing at the geometric midpoint; (b-a)/(li(b)-li(a)) reproduces the measured mean gap to 0.7 % at m = 3, 0.24 % at m = 4, 0.13 % at m = 5, 0.03 % at m = 6, 0.01 % at m = 7"
+ },
+ {
+  "id": "H6c",
+  "claim": "composites per gap = mean gap - 1; digit weight per gap = (gap - 1)(m + 1)",
+  "false_returns": "an identity breaks",
+  "computed": "identities: every composite between consecutive primes in a decade window has m+1 digits (the straddling gap is excluded)",
+  "outcome": "DEFINITIONAL",
+  "note": ""
+ },
+ {
+  "id": "H6d",
+  "claim": "gap entropy grows like ln ln x",
+  "false_returns": "no growth",
+  "computed": "m=1: H 1.235, ln(mean gap) 1.455, H - ln(mean gap) -0.220; m=2: H 1.851, ln(mean gap) 1.848, H - ln(mean gap) 0.002; m=3: H 2.239, ln(mean gap) 2.138, H - ln(mean gap) 0.101; m=4: H 2.520, ln(mean gap) 2.376, H - ln(mean gap) 0.144; m=5: H 2.736, ln(mean gap) 2.570, H - ln(mean gap) 0.166; m=6: H 2.912, ln(mean gap) 2.732, H - ln(mean gap) 0.181; m=7: H 3.062, ln(mean gap) 2.871, H - ln(mean gap) 0.190",
+  "outcome": "HOLDS-WITH-CHANGE",
+  "note": "H follows ln(mean gap) = ln ln x + a slowly changing offset (-0.22 at m = 1 to +0.19 at m = 7 here, still rising); 'like ln ln x' is a trend, not a law"
+ },
+ {
+  "id": "H7",
+  "claim": "lambda family: x*(lambda) = W(lambda)/lambda, D* = log10 x*, multiplier -W(lambda); flip at W = 1, fold at W = -1",
+  "false_returns": "table differs",
+  "computed": "{'paper': ('0.5671432904', '-0.2463072015', '-0.567143'), 'flip': ('1.0', '-0.4342944819', '-1.0'), 'fold': ('-1.0', '0.4342944819', '1.0')}",
+  "outcome": "HOLDS",
+  "note": ""
+ },
+ {
+  "id": "H7b",
+  "claim": "d*/log10(e) = Omega",
+  "false_returns": "not Omega",
+  "computed": "0.5671432904097839 vs 0.5671432904097839",
+  "outcome": "DEFINITIONAL",
+  "note": ""
+ },
+ {
+  "id": "H8",
+  "claim": "N-shape closes at E = 2 Omega: e^{-E/2} = E/2 and the product e^{-E} = Omega^2",
+  "false_returns": "residual above rounding",
+  "computed": "0.0; 6.68e-52",
+  "outcome": "HOLDS",
+  "note": "the same equation x = e^{-x} with x = E/2: a reading, not a second result"
+ },
+ {
+  "id": "H9",
+  "claim": "ceiling descent from x = 1 gains d* digits per iteration (error factor Omega)",
+  "false_returns": "the rate differs",
+  "computed": "mean of the last 10 = 0.246307201473 vs d* = 0.246307201473; steps per digit 4.05997",
+  "outcome": "HOLDS",
+  "note": ""
+ },
+ {
+  "id": "H10",
+  "claim": "140e15 degrees F = 7.78e16 K; 1.4e17 K is a dropped conversion",
+  "false_returns": "the conversion is not 5/9",
+  "computed": "7.7778e+16 K",
+  "outcome": "HOLDS",
+  "note": ""
+ },
+ {
+  "id": "H11",
+  "claim": "f'(Omega) = -Omega and (f^-1)'(Omega) = -1/Omega, product 1",
+  "false_returns": "product differs from 1",
+  "computed": "-0.5671432904; -1.763222834; product 1.0",
+  "outcome": "HOLDS",
+  "note": ""
+ },
+ {
+  "id": "H12",
+  "claim": "the reciprocal x -> 1/x ('J_N') sends the entropy crossing Omega to the gap crossing 1/Omega",
+  "false_returns": "1/Omega != e^Omega",
+  "computed": "|1/Omega - e^Omega| = 2.67e-51",
+  "outcome": "HOLDS-WITH-CHANGE",
+  "note": "the radial part only: J_N itself is (r, theta) -> (1/r, theta + pi/2), order 4 (ACA-006); name it the reciprocal map"
+ }
+]

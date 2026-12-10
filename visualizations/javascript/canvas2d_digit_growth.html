@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Digit growth and the prime gap</title>
+<!-- SPDX-License-Identifier: GPL-3.0-only. Raw Canvas 2D, no libraries, no network: runs from file:// or a local server.
+     Rebuilt 2026-12-10 from RiemannHypothesisProof/rhp/omega_dstar.py (omega_dstar, gap_side_crossing, ceiling_descent) after the Clean House pass (experiments/clean_house_omega_dstar.py).
+     Data: digit_growth_data.js, baked by experiments/build_digit_growth_data.py (mpmath 60 digits; the primes to 2e8 by an own sieve). Every number below is recomputed in the browser and compared with it.
+     This page shows a space and a machinery; it is not evidence about the Riemann Hypothesis. -->
+<link rel="icon" type="image/png" href="favicon.png"><link rel="stylesheet" href="vq.css"><script src="page.js"></script>
+<style>canvas{max-width:100%}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:900px){.two{grid-template-columns:1fr}}.big{font-size:15px}.mono{font-family:ui-monospace,monospace}</style></head>
+<body>
+<!--vq-std--><div class="ct-bar"><b>Michael Rendier</b><a href="mailto:the.wandering.god@gmail.com">✉ the.wandering.god@gmail.com</a><span class="ct-sep">·</span><a href="https://facebook.com/rendier" target="_blank" rel="noopener">Facebook</a><span class="ct-sep">·</span><a href="https://orcid.org/0009-0007-7239-6760" target="_blank" rel="noopener"><span class="ct-orcid">iD</span>ORCID 0009-0007-7239-6760</a></div><header class="pg"><img src="favicon.png" alt=""><div><h1>Digit growth and the prime gap: one crossing, two readings</h1></div><span class="sp"></span><nav><a href="index.html">Visualizations index</a><a href="https://michaelrendier.github.io/gallery/RiemannHypothesisProof.html">← RiemannHypothesisProof (repository page)</a><a href="https://michaelrendier.github.io/">All galleries</a></nav><button id="th" title="light / dark">☾ / ☀</button></header>
+<main>
+<p class="lead">RiemannHypothesisProof · the picture of "digit growth upon the primes", rebuilt from the recorded maths. One position x has two readings: its <b>digits</b> (log₁₀ x, the entropy of naming it) and the <b>mean gap</b> to the next prime (ln x). They differ by exactly the factor ln 10.</p>
+
+<div class="card"><h2>1 · The two sides of one fixed point</h2>
+<div class="row"><label><input type="checkbox" id="dig"> show the digit coordinate D = log₁₀ x instead of the value</label><span class="info" id="i1">hover a curve</span></div>
+<div class="two"><div><div class="sub">Entropy side: the ceiling e⁻ˣ falls, the floor x rises; they cross where x = e⁻ˣ</div><canvas id="cA"></canvas></div>
+<div><div class="sub">Gap side: the mean prime gap ln x rises, 1/x falls; they cross where x ln x = 1</div><canvas id="cB"></canvas></div></div>
+<div class="note big" id="t1"></div></div>
+
+<div class="card"><h2>2 · The primes themselves, decade by decade</h2>
+<div class="row"><label>decade [10<sup>m</sup>, 10<sup>m+1</sup>) <input type="range" id="mm" min="1" max="7" value="5"></label><span class="info" id="mlab"></span></div>
+<canvas id="cC"></canvas><div class="note big" id="t2"></div><div id="tab2"></div></div>
+
+<div class="card"><h2>3 · Precision gained per step</h2>
+<div class="row"><label>digits wanted N <input type="range" id="nn" min="1" max="40" value="15"></label><span class="info" id="nlab"></span></div>
+<canvas id="cD"></canvas><div class="note big" id="t3"></div><div id="tab3"></div></div>
+
+<div class="card"><h2>4 · Digits and gaps differ by one factor</h2>
+<div class="row"><label><input type="checkbox" id="one"> put both readings on one axis with no conversion</label><label><input type="checkbox" id="conv" checked> (no-conversion view) show the conversion undone</label></div>
+<canvas id="cE"></canvas><div class="note big" id="t4"></div></div>
+
+<div class="card"><b>About this page</b><ul>
+<li><b>What you are looking at.</b> One crossing seen from two sides (panel 1), the real primes against the smooth predictions (panel 2), how many digits one step of an iteration buys (panel 3), and the single factor that turns digits into gaps (panel 4).</li>
+<li><b>How to read it.</b> Panel 1: open circles are the crossings; tick the box to read the same curves in decimal digits. Panel 2: slide the decade; bars are counts of gaps of each size between consecutive primes, and three markers compare the measured mean gap with ln of the geometric middle and with (b − a)/(li b − li a). Panel 3: slide the digits wanted; the dashed line is the step at which the error first falls below 10<sup>−N</sup>. Panel 4: the gap in nats is read on the right axis (the left axis times ln 10) and lies on the digit curve; tick the box and the gap is drawn on the digit axis with no conversion, 2.3026 times higher, out of frame for most of the real primes.</li>
+<li><b>What it shows.</b> x* = e<sup>Ω</sup> = 1/Ω is where ln x = 1/x; its digit coordinate is d* = Ω/ln 10 = 0.2463072. The error of x → e⁻ˣ shrinks by the factor Ω per step, so each step gains d* digits. The mean gap in a decade is reproduced by (b − a)/(li b − li a) to 0.7 % at m = 3, 0.24 % at m = 4, 0.13 % at m = 5, 0.03 % at m = 6 and 0.01 % at m = 7; comparing at the geometric middle leaves an offset of about +0.4.</li>
+<li><b>What it does not show.</b> That the first crossing comes from the Bekenstein entropy (the step e⁻ˣ is asserted in the 2026-04 paper, not derived); that four values of d* are needed; anything about the Riemann Hypothesis. d* = Ω/ln 10 is a change of base: the crossing is exact because the equations are the same equation.</li>
+<li><b>Numbers to check.</b> Ω = 0.5671432904097839; d* = 0.2463072014734226; x* = 1.7632228343518967; steps per digit 4.0600; primes in [10⁷, 10⁸) = 5,096,876 with mean gap 17.658.</li></ul></div>
+<div class="card"><span id="selfcheck" class="sub">running self-check…</span></div>
+</main>
+<footer class="pgfoot"><p><b>GitHub sources.</b></p><ul>
+<li><a href="https://github.com/michaelrendier/RiemannHypothesisProof/blob/main/rhp/omega_dstar.py" target="_blank" rel="noopener">rhp/omega_dstar.py</a>: omega_routes, d_star_faces, gap_side_crossing, ceiling_descent</li>
+<li><a href="https://github.com/michaelrendier/RiemannHypothesisProof/blob/main/experiments/clean_house_omega_dstar.py" target="_blank" rel="noopener">experiments/clean_house_omega_dstar.py</a>: the independent recomputation of every claim behind this page</li>
+<li><a href="https://github.com/michaelrendier/RiemannHypothesisProof/blob/main/experiments/build_digit_growth_data.py" target="_blank" rel="noopener">experiments/build_digit_growth_data.py</a>: bakes the data this page checks itself against</li>
+<li><a href="https://github.com/michaelrendier/RiemannHypothesisProof/blob/main/docs/gap_side_2026-11-12.md" target="_blank" rel="noopener">docs/gap_side_2026-11-12.md</a> and <a href="https://github.com/michaelrendier/RiemannHypothesisProof/blob/main/docs/omega_dstar_2026-11-11.md" target="_blank" rel="noopener">omega_dstar_2026-11-11.md</a></li></ul>
+<p><b>Literature and documentation.</b></p><ul>
+<li>Corless, Gonnet, Hare, Jeffrey, Knuth (1996), <i>On the Lambert W function</i>, Adv. Comput. Math. 5, 329–359: W(1) = Ω and its branches (cited, not re-read).</li>
+<li>Prime number theorem (Hadamard; de la Vallée Poussin, 1896): the mean gap near x is ln x; the logarithmic integral li (cited, not re-read).</li>
+<li>OEIS <a href="https://oeis.org/A030178" target="_blank" rel="noopener">A030178</a>: the omega constant (cited, not re-read).</li></ul></footer>
+<script src="digit_growth_data.js"></script>
+<script>
+"use strict";
+const D = window.DG, $ = id => document.getElementById(id), css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const LN10 = Math.LN10, OM = (() => { let x = 0.5; for (let i = 0; i < 200; i++) x = Math.exp(-x); return x; })(), DS = OM / LN10, XS = Math.exp(OM);
+const checks = []; const check = (n, ok, d) => checks.push([n, !!ok, d == null ? "" : d]); const close = (a, b, t) => Math.abs(a - b) <= (t || 1e-12) * Math.max(1, Math.abs(b));
+/* ───── tiny plotting kit ───── */
+function fit(cv, h) { const w = Math.min(960, (cv.parentNode.clientWidth || 700) - 4), r = window.devicePixelRatio || 1; cv.width = w * r; cv.height = h * r; cv.style.width = w + "px"; cv.style.height = h + "px"; const g = cv.getContext("2d"); g.setTransform(r, 0, 0, r, 0, 0); return { g, w, h }; }
+function axes(c, x0, x1, y0, y1, o) { o = o || {}; const pad = { l: 52, r: o.pr || 14, t: 14, b: 34 }, g = c.g, W = c.w - pad.l - pad.r, H = c.h - pad.t - pad.b;
+  const X = x => pad.l + (x - x0) / (x1 - x0) * W, Y = y => pad.t + H - (y - y0) / (y1 - y0) * H; g.clearRect(0, 0, c.w, c.h); g.lineWidth = 1; g.font = "11px system-ui"; g.fillStyle = css("--mut"); g.strokeStyle = css("--line");
+  const nice = (a, b, n) => { const s = (b - a) / n, p = Math.pow(10, Math.floor(Math.log10(s))), m = s / p, st = (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p; const t = []; for (let v = Math.ceil(a / st) * st; v <= b + 1e-9 * st; v += st) t.push(+v.toFixed(10)); return t; };
+  nice(x0, x1, 8).forEach(v => { g.beginPath(); g.moveTo(X(v), pad.t); g.lineTo(X(v), pad.t + H); g.stroke(); g.textAlign = "center"; g.fillText(String(v), X(v), pad.t + H + 14); });
+  nice(y0, y1, 6).forEach(v => { g.beginPath(); g.moveTo(pad.l, Y(v)); g.lineTo(pad.l + W, Y(v)); g.stroke(); g.textAlign = "right"; g.fillText(String(v), pad.l - 5, Y(v) + 4); });
+  g.strokeStyle = css("--fg"); g.strokeRect(pad.l, pad.t, W, H); g.textAlign = "center"; g.fillStyle = css("--fg"); if (o.xl) g.fillText(o.xl, pad.l + W / 2, c.h - 4); if (o.yl) { g.save(); g.translate(12, pad.t + H / 2); g.rotate(-Math.PI / 2); g.fillText(o.yl, 0, 0); g.restore(); }
+  return { X, Y, pad, W, H, x0, x1, y0, y1, inv: px => x0 + (px - pad.l) / W * (x1 - x0) }; }
+function curve(c, A, f, xa, xb, col, w, dash, n) { const g = c.g; g.save(); g.beginPath(); g.rect(A.pad.l, A.pad.t, A.W, A.H); g.clip(); g.strokeStyle = col; g.lineWidth = w || 2.4; if (dash) g.setLineDash(dash); g.beginPath(); let st = false; n = n || 600;
+  for (let i = 0; i <= n; i++) { const x = xa + (xb - xa) * i / n, y = f(x); if (!isFinite(y)) { st = false; continue; } st ? g.lineTo(A.X(x), A.Y(y)) : g.moveTo(A.X(x), A.Y(y)); st = true; } g.stroke(); g.restore(); }
+function ring(c, A, x, y, col) { const g = c.g; g.save(); g.fillStyle = css("--card"); g.strokeStyle = col || css("--fg"); g.lineWidth = 2; g.beginPath(); g.arc(A.X(x), A.Y(y), 6, 0, 7); g.fill(); g.stroke(); g.restore(); }
+function vline(c, A, x, col, label, dy) { const g = c.g; g.save(); g.strokeStyle = col; g.setLineDash([5, 4]); g.beginPath(); g.moveTo(A.X(x), A.pad.t); g.lineTo(A.X(x), A.pad.t + A.H); g.stroke(); g.setLineDash([]); g.fillStyle = col; g.font = "12px system-ui"; g.textAlign = "left"; if (label) g.fillText(label, A.X(x) + 5, A.pad.t + 14 + (dy || 0)); g.restore(); }
+function legend(c, items, x, y) { const g = c.g; g.font = "12px system-ui"; items.forEach((it, i) => { g.fillStyle = it[1]; g.fillRect(x, y + i * 16, 14, 4); g.fillStyle = css("--fg"); g.textAlign = "left"; g.fillText(it[0], x + 20, y + 6 + i * 16); }); }
+const C1 = () => css("--c1") || "#1f5fa8", C2 = () => css("--c2") || "#b5481a", C3 = () => css("--c3") || "#2a7d4f", C4 = () => css("--c4") || "#8a3fa0";
+/* ───── panel 1 ───── */
+function draw1() { const dig = $("dig").checked, A = fit($("cA"), 330), B = fit($("cB"), 330);
+  const fa = x => Math.exp(-x), ia = x => x, ga = x => Math.log(x), ha = x => 1 / x; const tr = dig ? (f => x => f(x) / LN10) : (f => f);
+  { const ax = axes(A, 0, 1.3, dig ? -0.7 : 0, dig ? 0.6 : 1.3, { xl: "x = T / T_Planck", yl: dig ? "digits (value / ln 10)" : "value" });
+    curve(A, ax, tr(fa), 0, 1.3, C2()); curve(A, ax, tr(ia), 0, 1.3, C1()); vline(A, ax, OM, css("--mut"), "x = Ω"); ring(A, ax, OM, dig ? OM / LN10 : OM, css("--fg"));
+    legend(A, [["e⁻ˣ  (forward ceiling)", C2()], ["x  (inverse floor)", C1()]], ax.pad.l + 14, ax.pad.t + 36); A.ax = ax; }
+  { const ax = axes(B, 1, 7, dig ? 0 : 0, dig ? 1.0 : 2.2, { xl: "x", yl: dig ? "digits (value / ln 10)" : "value" });
+    curve(B, ax, tr(ga), 1, 7, C3()); curve(B, ax, tr(ha), 1, 7, C4()); vline(B, ax, XS, css("--mut"), "x* = e^Ω = 1/Ω"); ring(B, ax, XS, dig ? OM / LN10 : OM, css("--fg"));
+    legend(B, [["ln x  (mean prime gap)", C3()], ["1/x", C4()]], ax.pad.l + 14, ax.pad.t + 36); B.ax = ax; }
+  $("t1").innerHTML = "Entropy side: <b>x = Ω = " + OM.toFixed(10) + "</b>, value " + OM.toFixed(10) + ", digit coordinate −d* = " + (-DS).toFixed(10) + ". Gap side: <b>x* = e<sup>Ω</sup> = 1/Ω = " + XS.toFixed(10) + "</b>, mean gap ln x* = " + Math.log(XS).toFixed(10) + " = 1/x* = " + (1 / XS).toFixed(10) + ", digit coordinate +d* = " + Math.log10(XS).toFixed(10) + ". The reciprocal x → 1/x carries one crossing onto the other (the radial part of J_N; J_N itself also turns by π/2).";
+  const hv = (cv, ax, fs, nm) => cv.onmousemove = e => { const r = cv.getBoundingClientRect(), x = ax.inv(e.clientX - r.left); if (x < ax.x0 || x > ax.x1) return; $("i1").textContent = nm + ": x = " + x.toFixed(4) + "  " + fs.map(f => f[0] + " = " + (tr(f[1])(x)).toFixed(5)).join("   "); };
+  hv($("cA"), A.ax, [["e⁻ˣ", fa], ["x", ia]], "entropy side"); hv($("cB"), B.ax, [["ln x", ga], ["1/x", ha]], "gap side"); }
+/* ───── panel 2 ───── */
+function li(x) { const t = Math.log(x); let s = 0.5772156649015329 + Math.log(t), term = 1; for (let k = 1; k < 200; k++) { term *= t / k; s += term / k; if (term / k < 1e-17 * Math.abs(s)) break; } return s; }
+function draw2() { const m = +$("mm").value, d = D.decades[m - 1], c = fit($("cC"), 300), a = Math.pow(10, m), b = a * 10;
+  const hmax = Math.max(...d.hist), xm = Math.min(140, Math.max(40, d.max_gap + 6)), ax = axes(c, 0, xm, 0, hmax * 1.08, { xl: "gap between consecutive primes", yl: "count" }); const g = c.g;
+  d.hist.forEach((v, k) => { if (!v || k > xm) return; g.fillStyle = (k % 2 === 0) ? C1() : C2(); g.fillRect(ax.X(k) - Math.max(1, ax.W / xm / 2.4), ax.Y(v), Math.max(2, ax.W / xm / 1.2), ax.Y(0) - ax.Y(v)); });
+  vline(c, ax, d.mean_gap, css("--fg"), "measured mean " + d.mean_gap.toFixed(3), 0); vline(c, ax, d.ln_mid, C3(), "ln(√(ab)) = " + d.ln_mid.toFixed(3), 16); vline(c, ax, d.li_pred, C4(), "(b−a)/(li b − li a) = " + d.li_pred.toFixed(3), 32);
+  $("mlab").textContent = "m = " + m + ": " + d.primes.toLocaleString() + " primes, gap entropy " + d.entropy.toFixed(3) + " nats";
+  $("t2").innerHTML = "Decade [10<sup>" + m + "</sup>, 10<sup>" + (m + 1) + "</sup>): mean gap <b>" + d.mean_gap.toFixed(3) + "</b>; the smooth prediction at the geometric middle is " + d.ln_mid.toFixed(3) + " (off by " + (d.mean_gap - d.ln_mid).toFixed(3) + "), and (b − a)/(li b − li a) = " + d.li_pred.toFixed(3) + " (off by " + (d.mean_gap - d.li_pred).toFixed(3) + "). Every gap between primes above 2 is even, so every bar is at an even gap.";
+  let h = "<table><tr><th>m</th><th>primes</th><th>mean gap</th><th>ln(√ab)</th><th>(b−a)/(li b−li a)</th><th>entropy (nats)</th><th>entropy − ln(mean gap)</th></tr>"; D.decades.forEach(r => h += "<tr" + (r.m === m ? ' class="sel"' : "") + "><td>" + r.m + "</td><td>" + r.primes.toLocaleString() + "</td><td>" + r.mean_gap.toFixed(3) + "</td><td>" + r.ln_mid.toFixed(3) + "</td><td>" + r.li_pred.toFixed(3) + "</td><td>" + r.entropy.toFixed(3) + "</td><td>" + (r.entropy - Math.log(r.mean_gap)).toFixed(3) + "</td></tr>"); $("tab2").innerHTML = h + "</table>"; }
+/* ───── panel 3 ───── */
+function iters() { const e1 = [], e2 = [], e3 = []; let x = 0.5; for (let i = 0; i < 60; i++) { x = Math.exp(-x); e1.push(Math.abs(x - OM)); }
+  const phi = (1 + Math.sqrt(5)) / 2; let z = 2; for (let i = 0; i < 60; i++) { z = 1 + 1 / z; e2.push(Math.abs(z - phi)); } x = 0.5; for (let i = 0; i < 8; i++) { x = x - (x * Math.exp(x) - 1) / ((x + 1) * Math.exp(x)); e3.push(Math.abs(x - OM)); } return { e1, e2, e3 }; }
+const IT = iters(), lg = v => Math.log10(Math.max(v, 1e-17));
+function draw3() { const N = +$("nn").value, nst = Math.ceil(N / DS), c = fit($("cD"), 300), ax = axes(c, 0, Math.max(60, nst + 6), -17, 0, { xl: "step n", yl: "log₁₀ |error|" });
+  curve(c, ax, n => -DS * n - 0.12, 0, Math.max(60, nst + 6), css("--mut"), 1.5, [6, 4]); const pt = (arr, col, nm) => { const g = c.g; g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 2; g.beginPath(); arr.forEach((v, i) => { const X = ax.X(i + 1), Y = ax.Y(lg(v)); i ? g.lineTo(X, Y) : g.moveTo(X, Y); }); g.stroke(); arr.forEach((v, i) => { g.beginPath(); g.arc(ax.X(i + 1), ax.Y(lg(v)), 2.5, 0, 7); g.fill(); }); };
+  pt(IT.e1, C2()); pt(IT.e2, C3()); pt(IT.e3, C4()); const n = nst; vline(c, ax, n, css("--fg"), "N = " + N + " digits: step " + n, 150);
+  legend(c, [["x → e⁻ˣ  (slope −d* = −0.2463 digits per step)", C2()], ["z → 1 + 1/z  (to φ)", C3()], ["Newton on x eˣ = 1 (digits double)", C4()], ["dashed: −d*·n", css("--mut")]], ax.pad.l + ax.W * 0.42, ax.pad.t + 10);
+  $("nlab").textContent = "N = " + N + " digits → " + (N / DS).toFixed(2) + " steps of x → e⁻ˣ (4.0600 per digit)";
+  $("t3").innerHTML = "The error of x → e⁻ˣ shrinks by the factor Ω = " + OM.toFixed(6) + " per step because |f′(Ω)| = Ω, so each step gains −log₁₀ Ω = <b>d* = " + DS.toFixed(10) + "</b> digits. To resolve a difference below 10<sup>−" + N + "</sup> takes " + n + " steps; further steps are below the 'foot'. (Double precision stops at about step 61.)";
+  let h = "<table><tr><th>iteration</th><th>digits gained per step (60-digit run)</th><th>theory</th><th>kind</th></tr>"; D.algos.forEach(a => h += "<tr><td>" + a.name + "</td><td>" + (a.per_step == null ? "doubles: " + a.digits.map(v => v.toFixed(1)).join(", ") : a.per_step.toFixed(4)) + "</td><td>" + (a.theory == null ? "" : a.theory.toFixed(4)) + "</td><td>" + a.kind + "</td></tr>"); $("tab3").innerHTML = h + "</table><p class='sub'>Digits per step is a property of the iteration, not of the number: the same Ω is reached by a linear iteration at 0.2463 digits a step and by Newton's method at a doubling.</p>"; }
+/* ───── panel 4 ───── */
+function draw4() { const one = $("one").checked, conv = $("conv").checked, c = fit($("cE"), 330);
+  const ax = axes(c, 0, 8, 0, 8.5, { xl: "log₁₀ x  (digits of x)", yl: "digits  (left axis)", pr: 44 }); const g = c.g, k = one ? 1 : 1 / LN10;     // k = 1/ln10 converts a gap in nats to digits for the left axis
+  curve(c, ax, u => u, 0.001, 8, C1(), 2.6); curve(c, ax, u => LN10 * u * k, 0.001, 8, C3(), 2.6); if (conv && one) curve(c, ax, u => LN10 * u / LN10, 0.001, 8, C4(), 1.6, [6, 4]);
+  D.decades.forEach(r => { const u = Math.log10(Math.sqrt(Math.pow(10, r.m) * Math.pow(10, r.m + 1))); g.fillStyle = css("--fg"); g.beginPath(); g.arc(ax.X(u), ax.Y(r.mean_gap * k), 4.5, 0, 7); g.fill(); });
+  g.save(); g.fillStyle = css("--mut"); g.font = "11px system-ui"; g.textAlign = "left"; for (let v = 0; v <= 8; v += 2) { const nats = v * LN10; g.fillText(nats.toFixed(1), ax.pad.l + ax.W + 2, ax.Y(v) + 4); } g.textAlign = "right"; g.fillText("gap in nats (right axis = left × ln 10)", ax.pad.l + ax.W - 4, ax.pad.t + ax.H - 6); g.restore();
+  legend(c, [["digits D = log₁₀ x", C1()], [one ? "mean gap ln x drawn on the digit axis, NO conversion" : "mean gap ln x = ln 10 · D, read on the right axis", C3()]].concat(conv && one ? [["D · ln 10 / ln 10 = D (the conversion undone)", C4()]] : []).concat([["● measured mean gap of the decade", css("--fg")]]), ax.pad.l + 14, ax.pad.t + 10);
+  $("t4").innerHTML = "ln x / log₁₀ x = ln 10 = " + LN10.toFixed(10) + " at every x. " + (one ? "<b>No conversion:</b> the gap curve is drawn at ln 10 = 2.3026 times the height of the digit curve; it leaves the frame at 3.7 digits, and so do the measured decades from m = 3 up (their gaps are 8.5 to 17.7). An axis scaled for the digits alone would show nothing there. " : "With the conversion (the gap read on the right axis, ×ln 10) the gap curve lies on the digit curve and the seven measured decades sit just above it by the offset of panel 2. ") + "d*·ln 10 = Ω converts the digit coordinate of the crossing into its gap reading."; }
+function all() { draw1(); draw2(); draw3(); draw4(); }
+["dig", "mm", "nn", "one", "conv"].forEach(id => $(id).oninput = $(id).onchange = all); window.addEventListener("resize", all);
+/* ───── self-check against the Python data ───── */
+check("Omega by iteration vs mpmath", close(OM, +D.omega, 1e-15), OM - +D.omega); check("d* = Omega/ln10", close(DS, +D.d_star, 1e-15), DS - +D.d_star); check("d* = -log10(Omega)", close(DS, -Math.log10(OM), 1e-14));
+check("x* = e^Omega", close(XS, +D.x_star, 1e-15)); check("x* = 1/Omega", close(XS, 1 / OM, 1e-14)); check("ln x* = 1/x*", close(Math.log(XS), 1 / XS, 1e-14)); check("x* ln x* = 1", close(XS * Math.log(XS), 1, 1e-14));
+check("Omega e^Omega = 1", close(OM * Math.exp(OM), 1, 1e-14)); check("d* ln10 = Omega", close(DS * LN10, OM, 1e-14));
+D.decades.forEach(r => { const a = Math.pow(10, r.m), b = a * 10; let tot = 0, n = 0; r.hist.forEach((v, k) => { tot += v * k; n += v; }); check("decade " + r.m + ": li prediction", close((b - a) / (li(b) - li(a)), r.li_pred, 1e-9), (b - a) / (li(b) - li(a)) - r.li_pred);
+  check("decade " + r.m + ": ln of the geometric middle", close(Math.log(Math.sqrt(a * b)), r.ln_mid, 1e-12)); check("decade " + r.m + ": histogram total = primes", n + r.tail === r.primes, n + r.tail);
+  if (r.tail === 0) check("decade " + r.m + ": mean gap from the histogram", close(tot / n, r.mean_gap, 1e-9), tot / n - r.mean_gap); });
+check("primes in [1e7, 1e8) = 5,096,876", D.decades[6].primes === 5096876, D.decades[6].primes);
+const sl = (e, i0, i1) => -(Math.log10(e[i1]) - Math.log10(e[i0])) / (i1 - i0); check("x → e^-x: digits per step in doubles (steps 5..30) = d*", close(sl(IT.e1, 5, 30), DS, 1e-3), sl(IT.e1, 5, 30)); check("z → 1+1/z: digits per step = -log10(1/phi^2)", close(sl(IT.e2, 5, 30), -Math.log10(1 / (((1 + Math.sqrt(5)) / 2) ** 2)), 1e-3), sl(IT.e2, 5, 30));
+D.algos.forEach(a => { if (a.theory != null) check("baked 60-digit rate: " + a.name, Math.abs(a.per_step - a.theory) < 0.03, a.per_step - a.theory); });
+D.err_exp.slice(10, 50).forEach((v, i) => { const mine = Math.log10(IT.e1[i + 10]); if (mine > -9) check("error of x → e^-x at step " + (i + 11), Math.abs(mine - v) < 1e-5, mine - v); });
+check("ln x / log10 x = ln 10 at five x", [2, 17, 1e3, 1e6, 1e8].every(x => close(Math.log(x) / Math.log10(x), LN10, 1e-14)));
+const bad = checks.filter(c => !c[1]); $("selfcheck").innerHTML = bad.length ? "<span class='bad'>self-check FAILED</span> " + bad.map(b => b[0] + " (" + b[2] + ")").join("; ") : "<span class='ok'>self-check passed</span> " + checks.length + " comparisons of the browser computation with the Python data.";
+all();
+</script></body></html>

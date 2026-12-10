@@ -1,5 +1,7 @@
 # The ceiling-descent experiment, rebuilt from claude.ai's primer — 2026-11-12   :CALCULATED
 
+> **Oops: claude.ai era. Clean House pass 2026-12-10** (claims H9, H10, H14, H15, H17): the digits-per-step result and the unit slip hold; the step S_f = e^{−x} is asserted; version B (the inertia chase) is unrunnable; the digit-growth visualization is rebuilt.
+
 Source: the primer claude.ai wrote on request (private Artifact `https://claude.ai/artifact/7tmDnxd2m2ecb2wUfvn4hA`, saved verbatim as `ContextPlease/claude/hist_prime/RiemannHypothesisProof/PRIMER_2026-11-12_CEILING_DESCENT_FROM_CLAUDE_AI.md`). Code `rhp/polar_field.py`, `rhp/omega_dstar.py`; tests `test_polar_field`, `test_omega_dstar`.
 
 ## What the primer establishes (claude.ai's account of its own history)
