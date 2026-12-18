@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "RiemannHypothesisProof"
+license: GPL-3.0-only
+repository-code: "https://github.com/michaelrendier/RiemannHypothesisProof"
+authors:
+  - family-names: Allison
+    given-names: Cody Michael
+    alias: Michael Rendier
+    email: the.wandering.god@gmail.com
+    orcid: "https://orcid.org/0009-0007-7239-6760"
+abstract: >-
+  The completed zeta function ξ(s) = ½ s(s−1) π^(−s/2) Γ(s/2) ζ(s) satisfies the functional equation ξ(s) = ξ(1−s). The reflection s ↦ 1−s fixes the line Re(s) = ½ for *any* function; what the factor π^(−s/2) does is make ξ itself invariant under it. Delete the factor and the symmetry is lost (the paper shows this at 30 digits). π is therefore the constant that centres the critical strip.
