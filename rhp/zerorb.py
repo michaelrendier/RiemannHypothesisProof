@@ -20,10 +20,22 @@ import numpy as np
 VQ = pathlib.Path(os.environ.get("VALAQUENTA", "/home/rendier/Projects/ThePlace/ValaQuenta"))
 
 
-def _load(relpath, name):
-    p = VQ / relpath
-    if not p.exists():
+def _load(relpaths, name):
+    """Load a ValaQuenta engine file by the first path that exists: the engines/<category>/<engine>/ layout (since the 2026
+    ValaQuenta restructure), then the old modules/<engine>/ layout.  Clean House 2026-12-18: the old path alone made three
+    tests skip silently ("ValaQuenta not found") after the restructure."""
+    if isinstance(relpaths, str):
+        relpaths = (relpaths,)
+    p = next((VQ / r for r in relpaths if (VQ / r).exists()), None)
+    if p is None:
         return None
+    # An engine that uses relative imports (h_rb_hat: "from ....engine import constants") must be imported as part of the
+    # ValaQuenta package; a bare file load has no parent.  Try the package route first, fall back to the file.
+    try:
+        rel = p.relative_to(VQ).with_suffix("")
+        return importlib.import_module("ValaQuenta." + ".".join(rel.parts))
+    except Exception:
+        pass
     spec = importlib.util.spec_from_file_location(name, p)
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
@@ -31,11 +43,11 @@ def _load(relpath, name):
 
 
 def load_screw():
-    return _load("modules/archimedes_screw/maths.py", "vq_screw")
+    return _load(("engines/riemann_and_primes/archimedes_screw/maths.py", "modules/archimedes_screw/maths.py"), "vq_screw")
 
 
 def load_hrb():
-    return _load("modules/h_rb_hat/maths.py", "vq_hrb")
+    return _load(("engines/operators/h_rb_hat/maths.py", "modules/h_rb_hat/maths.py"), "vq_hrb")
 
 
 # T1 ── the Archimedes Screw's explicit formula reproduces ψ from the zeros (independent of this repo's code) ──

@@ -52,7 +52,19 @@ def test_approach_paths_and_span():
     N_ = 100000
     spf, gpf = W.spf_gpf(N_)
     n = np.arange(2, N_ + 1)
-    assert int(np.sum(spf[2:] == gpf[2:])) == int(np.sum(spf[2:] == gpf[2:]))      # span-0 set is prime powers: counted via spf == gpf
+    # span-0 set is the prime powers.  Clean House 2026-12-18: this line compared the spf == gpf count with itself (ACA T2, it could
+    # never fail); it now compares with an independent count of prime powers p^k <= N from a plain trial-division sieve.
+    isp = np.ones(N_ + 1, bool); isp[:2] = False
+    for q in range(2, int(N_ ** 0.5) + 1):
+        if isp[q]:
+            isp[q * q::q] = False
+    n_prime_powers = 0
+    for q in np.nonzero(isp)[0]:
+        v = int(q)
+        while v <= N_:
+            n_prime_powers += 1
+            v *= int(q)
+    assert int(np.sum(spf[2:] == gpf[2:])) == n_prime_powers
     assert all(X.span(int(m)) == 0 for m in n[spf[2:] == gpf[2:]][:300])
 
 

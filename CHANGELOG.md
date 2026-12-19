@@ -5,6 +5,7 @@ Generated from the git history of RiemannHypothesisProof by `tools/joss_check.py
 
 ## 2026-12
 
+- 2026-12-18 Clean House over the whole repository: stale ValaQuenta path made three tests skip silently (fixed; 174 pass, 0 skip); tautological assert replaced; paper §3, §4.4–4.5, §4.8, §5.1, §7.2–7.4 recomputed by new tests; CI workflow; six notebooks re-executed clean; references checked against Crossref (existence); site gallery page.
 - 2026-12-10 Clean House over the Omega / d* record (16 claims recomputed, ledger, Oops tags) and the rebuilt digit-growth picture (Canvas 2D, 63 browser-against-data compar
 - 2026-12-02 Merge remote-tracking branch 'origin/main'
 - 2026-12-02 gallery lightbox: image double-offset (flex centring + translate) pushed it off-centre and under the info panel; anchor at left:0;top:0
