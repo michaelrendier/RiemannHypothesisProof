@@ -1,6 +1,6 @@
 # AI Construction Artefacts in RiemannHypothesisProof
 
-**Status:** standard page, generated 2026-11-28; written by Claude Code (Claude Sonnet 5.5) at the author's direction. Master document, taxonomy and register: [`AI_CONSTRUCTION_ARTEFACTS.md`](https://github.com/michaelrendier/ContextPlease/blob/main/AI_CONSTRUCTION_ARTEFACTS.md).
+**Status:** standard page, generated 2026-12-18; written by Claude Code (Claude Opus 5.5, claude-opus-5-5) at the author's direction. Master document, taxonomy and register: [`AI_CONSTRUCTION_ARTEFACTS.md`](https://github.com/michaelrendier/ContextPlease/blob/main/AI_CONSTRUCTION_ARTEFACTS.md).
 
 **What this is.** This project is built by a human and AI systems working together. An *AI construction artefact* is a result that an AI system reported as found when its inputs, labels, checks or the request itself had already fixed the answer. The code can be correct and run; the failure is that the result does not answer the question that was asked. Several early results in this work were of this kind; none was published on their strength, and each is recorded here and in the master document instead of deleted.
 
@@ -11,6 +11,13 @@
 ## Entries that affect this repository
 
 - **ACA-001**: `rhp/heartbeat.py` and two documents cite `bao_mass_gap` as 'authoritative source' for the one-standing-wave-per-zero reading; the engine is archived and the explicit-formula part of that module was a correct but unrelated identity.
+- **ACA-029**: Clean House 2026-12-18: a test that compared an expression with itself was replaced; three tests had skipped silently on a stale ValaQuenta path (fixed, 174 pass, 0 skip); paper rows labelled `:CALCULATED` without code were given tests. See `CLEAN_HOUSE_LEDGER.md`.
+
+## Statements changed here (1 lines in 1 files)
+
+The original text of every line is kept in the [changelog](https://github.com/michaelrendier/ContextPlease/blob/main/INFRACTIONS.md).
+
+- `RiemannHypothesisProof/rhp/heartbeat.py` (1)
 
 <!-- aca-generated:end -->
 
