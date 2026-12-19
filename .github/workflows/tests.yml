@@ -19,6 +19,8 @@ jobs:
         with:
           repository: michaelrendier/ValaQuenta
           path: ValaQuenta
+      - name: Clone GenerationalLineage beside the repository (rhp/wave.py loads its engine from ../GenerationalLineage)
+        run: git clone --depth 1 https://github.com/michaelrendier/GenerationalLineage.git "$GITHUB_WORKSPACE/../GenerationalLineage"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
